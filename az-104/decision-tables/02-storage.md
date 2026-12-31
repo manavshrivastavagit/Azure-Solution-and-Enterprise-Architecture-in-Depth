@@ -27,6 +27,7 @@
 
 - Secondary is always **asynchronous** (RPO minutes); the secondary endpoint is `<account>-secondary.<service>.core.windows.net`.
 - Not every SKU supports every option (see §1); ZRS availability depends on region (some regions only offer it at creation; converting LRS→ZRS/GZRS possible with constraints).
+- **Azure Files exception:** Azure Files does **not** support read access to the secondary region (RA-GRS/RA-GZRS). Standard SMB shares support LRS/ZRS/GRS/GZRS only; if the account is set to RA-GRS the share is treated/billed as GRS. To use the secondary copy you must initiate a storage account failover. Premium/SSD shares support only LRS/ZRS (no geo-redundancy).
 - **Object replication** gives async copies of specific containers to another account (different region/account allowed); requires **versioning + change feed** on source and destination.
 
 ## 3. Access methods

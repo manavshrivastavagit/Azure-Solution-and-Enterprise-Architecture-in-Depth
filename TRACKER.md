@@ -11,7 +11,7 @@
 > Tick progress by changing `- [ ]` to `- [x]` in this file (or in your fork). Keep scores and the error log up to date daily.
 > **Sequence:** AZ-305 first (31 Dec → 14 Jan), then AZ-104 (15 Jan → 29 Jan). If AZ-104 is already held, skip its table and mark it Passed.
 
-**Quick links:** [AZ-305 plan](./az-305/AZ-305-14-Day-Study-Plan.md) · [AZ-305 tables](./az-305/decision-tables/) · [AZ-104 plan](./az-104/AZ-104-14-Day-Study-Plan.md) · [AZ-104 tables](./az-104/decision-tables/)
+**Quick links:** [AZ-305 plan](./az-305/AZ-305-14-Day-Study-Plan.md) · [AZ-305 tables](./az-305/decision-tables/) · [AZ-305 practice pack](./az-305/practice/README.md) · [Question bank (100)](./az-305/practice/Question-Bank.md) · [Answer key](./az-305/practice/Answer-Key.md) · [Exam patterns](./az-305/practice/Exam-Patterns.md) · [Cheat sheet](./az-305/practice/Cheat-Sheet.md) · [AZ-104 plan](./az-104/AZ-104-14-Day-Study-Plan.md) · [AZ-104 tables](./az-104/decision-tables/)
 
 ---
 
@@ -126,7 +126,23 @@ Legend: **Study** = read/learn the day's objectives · **Table** = fill in / rec
 - [ ] Sleep ≥7 h; light breakfast; arrive/log in early
 - [ ] After the exam: record score in this tracker; if passed, update badge status
 
-## 6. Rules of the tracker
+## 6. AZ-305 practice bank log — [100-question bank](./az-305/practice/Question-Bank.md) · [answer key](./az-305/practice/Answer-Key.md)
+
+Answer closed-book first, then score and log every miss in the error log above.
+
+| Attempt | Date | Questions | Score | Target | Weakest domain / Q numbers missed | Done |
+|---------|------|-----------|-------|--------|------------------------------------|:----:|
+| Domain block — Identity, governance & monitoring | | Q1–Q28 | __/28 | 22 (80%) | | [ ] |
+| Domain block — Data storage | | Q29–Q50 | __/22 | 18 (80%) | | [ ] |
+| Domain block — Business continuity | | Q51–Q67 | __/17 | 14 (80%) | | [ ] |
+| Domain block — Infrastructure | | Q68–Q100 | __/33 | 26 (80%) | | [ ] |
+| **Full timed set #1** (90 min, mixed, no notes) | | Q1–Q100 | __/100 (__%) | 75 | | [ ] |
+| Misses retake (only wrong + guessed) | | Q___ | __/__ | 100% | | [ ] |
+| **Full set #2** (fresh random order / remaining unseen) | | Q1–Q100 | __/100 (__%) | 85 | | [ ] |
+
+**What to do with a miss:** write the stem's constraint, your answer, the correct answer, and the one rule you will apply next time in the AZ-305 error log (section 1). Re-test those questions 48 hours later.
+
+## 7. Rules of the tracker
 
 1. **A day is Done only when its Quiz is graded and the score is written.** A checked Study box with no score is not progress.
 2. Any score below target → add the missed rules to the error log the same day and re-test them 48 hours later.

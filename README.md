@@ -8,9 +8,10 @@ Microsoft Certified: Azure Solutions Architect Expert requires **both** AZ-305 a
 |------------|------------|
 | **[📊 Progress tracker](TRACKER.md)** | Checkboxes, daily scores, practice-exam error logs, exam-day checklist for both exams |
 | **[AZ-305 study folder](az-305/README.md)** | 14-day plan (31 Dec 2026 → 13 Jan 2027, exam 14 Jan) + 11 daily decision tables |
+| **[AZ-305 practice pack](az-305/practice/README.md)** | **[100-question bank](az-305/practice/Question-Bank.md)** + [answer key](az-305/practice/Answer-Key.md) + [exam patterns](az-305/practice/Exam-Patterns.md) + [cheat sheet](az-305/practice/Cheat-Sheet.md) |
 | **[AZ-104 study folder](az-104/README.md)** | 14-day plan (15 Jan → 28 Jan 2027, exam 29 Jan) + 5 daily decision tables |
 
-**AZ-305 plan:** [AZ-305-14-Day-Study-Plan.md](az-305/AZ-305-14-Day-Study-Plan.md) · **AZ-104 plan:** [AZ-104-14-Day-Study-Plan.md](az-104/AZ-104-14-Day-Study-Plan.md)
+**AZ-305 plan:** [AZ-305-14-Day-Study-Plan.md](az-305/AZ-305-14-Day-Study-Plan.md) · **AZ-104 plan:** [AZ-104-14-Day-Study-Plan.md](az-104/AZ-104-14-Day-Study-Plan.md) · **AZ-305 practice:** [Question-Bank.md](az-305/practice/Question-Bank.md) · [Cheat-Sheet.md](az-305/practice/Cheat-Sheet.md)
 
 ---
 

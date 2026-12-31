@@ -55,8 +55,9 @@
 - **Availability set vs zone:** availability sets protect against rack/host failure within a datacenter (99.95%); zones protect against datacenter failure (99.99%). The exam wants zones for "datacenter failure" and sets only when zones are unavailable or for latency-coupled VMs.
 - **Backup is not DR:** georedundant backup storage doesn't give you an RTO of minutes; active geo-replication does.
 - **Storage redundancy:** ZRS survives a zone failure, not a region loss; GRS/GZRS is asynchronous (RPO minutes); RA-GRS gives read access to secondary, not failover.
-- **Azure SQL failover groups** need a secondary server in a different region; the listener endpoints stay stable during failover.
+- **Azure SQL failover groups** need a secondary server in a different region; the listener endpoints stay stable during failover. **Geo-replication and failover groups are asynchronous** — no Azure SQL Database PaaS option gives zero RPO across regions. "Zero data loss across regions" points to SQL Server on Azure VMs with a synchronous-commit Always On availability group (only where latency permits), or to keeping RPO ≈ 0 inside one region via zones.
 - **Azure Site Recovery** replication is asynchronous and needs a target region/VNet; recovery plans are what give ordered multi-tier failover.
+- **Azure Files does not support RA-GRS/RA-GZRS read access.** Standard SMB shares support GRS/GZRS for regional DR, but the secondary is used only after a storage account failover; premium/SSD shares are LRS/ZRS only (no geo-redundancy).
 
 ## 4. Service-level targets worth knowing (verify current)
 
