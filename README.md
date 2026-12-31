@@ -1,7 +1,22 @@
 > Data presented here is gathered from different courses: Stanford University, Carnegie Mellon University, Different Books, Udemy-DesignGuru-Alex Xu-Oreilly courses, etc.  
 
+## 🎯 Certifications — Azure Solutions Architect Expert (AZ-305 + AZ-104)
+
+Microsoft Certified: Azure Solutions Architect Expert requires **both** AZ-305 and the AZ-104 prerequisite (Azure Administrator Associate).
+
+| Start here | What it is |
+|------------|------------|
+| **[📊 Progress tracker](TRACKER.md)** | Checkboxes, daily scores, practice-exam error logs, exam-day checklist for both exams |
+| **[AZ-305 study folder](az-305/README.md)** | 14-day plan (31 Dec 2026 → 13 Jan 2027, exam 14 Jan) + 11 daily decision tables |
+| **[AZ-104 study folder](az-104/README.md)** | 14-day plan (15 Jan → 28 Jan 2027, exam 29 Jan) + 5 daily decision tables |
+
+**AZ-305 plan:** [AZ-305-14-Day-Study-Plan.md](az-305/AZ-305-14-Day-Study-Plan.md) · **AZ-104 plan:** [AZ-104-14-Day-Study-Plan.md](az-104/AZ-104-14-Day-Study-Plan.md)
+
+---
+
 # Categories of materials
 * [Azure Solution Architecture](#-azure-cloud)
+* [Azure Solutions Architect Expert certification plans — AZ-305 & AZ-104](#-certifications--azure-solutions-architect-expert-az-305--az-104)
 * [TOGAF Enterprise Architecture](#-enterprise-architecture-togaf)
 * [Solution and System Design examples. High and Low Level Design. Examples. NFR & Trade-offs](https://github.com/Glareone/Azure-Solution-and-Enterprise-Architecture-in-Depth/tree/main/System%20Design%20Interview%20%26%20Architecture%20in%20Practice)
 * [Proved Cloud Architecture Patterns](https://github.com/Glareone/Azure-Solution-and-Enterprise-Architecture-in-Depth/blob/main/system-design-patterns/proved-distributed-system-design-patterns.md)  
