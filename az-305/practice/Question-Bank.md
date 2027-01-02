@@ -1,6 +1,6 @@
-# Question Bank — AZ-305 (100 Original Exam-Style Questions)
+# Question Bank — AZ-305 (125 Original Exam-Style Questions)
 
-> **Read this first:** these 100 questions are **original**, written to the published AZ-305 skills outline (17 Apr 2026 update) and validated against Microsoft Learn documentation. They are **not** leaked live exam items — Microsoft's candidate agreement makes real exam content confidential, so brain-dump "actual questions" are both unreliable and unsafe to rely on. Every item here is built in the real exam's style: a scenario, a constraint, four plausible Azure options, one best answer.
+> **Read this first:** these 125 questions are **original**, written to the published AZ-305 skills outline (17 Apr 2026 update) and validated against Microsoft Learn documentation (Jan 2027). They are **not** leaked live exam items — Microsoft's candidate agreement makes real exam content confidential, so brain-dump "actual questions" are both unreliable and unsafe to rely on. Q1–Q100 form the core domain bank; **Q101–Q125** fill remaining syllabus gaps, multi-format items (Choose two, Yes/No, Ordering), and a full 5-question Case Study.
 >
 > **How to use:** answer all 100 without notes (target: 90 minutes), score with [`Answer-Key.md`](./Answer-Key.md), log every miss in [`../../TRACKER.md`](../../TRACKER.md). Read [`Exam-Patterns.md`](./Exam-Patterns.md) before your first attempt and [`Cheat-Sheet.md`](./Cheat-Sheet.md) in the last 48 hours.
 >
@@ -1018,3 +1018,290 @@ A company plans to migrate 15 on-premises ASP.NET and Java web applications to A
 - B. Azure Database Migration Service
 - C. Azure Migrate App Service migration tooling (App Service Migration Assistant / Azure Migrate web app assessment and migration)
 - D. Azure Site Recovery
+
+---
+
+## Part 2 — Gap-Fill, Multi-Format & Case Study (Q101–Q125)
+
+### Domain 1 Gap-Fill (Q101–Q105)
+
+### Q101
+
+A company has Microsoft Entra ID P2 licenses for all 5,000 employees. Security requires that any sign-in detected as high-risk (such as from an anonymous IP or impossible travel) must automatically require MFA before access is granted, and any user account flagged as high-risk must be forced to perform a secure password change. You need to recommend a solution with minimal administrative effort.
+
+**What should you recommend?**
+- A. Configure Azure Monitor activity log alerts to notify administrators when suspicious sign-ins occur
+- B. Configure Microsoft Entra ID Protection sign-in risk and user risk policies in Conditional Access
+- C. Require all users to re-register MFA every 24 hours using Conditional Access sign-in frequency
+- D. Deploy a custom Log Analytics KQL query that disables user accounts via a Logic App
+
+### Q102
+
+A security team needs to capture IP traffic flow metadata across 12 virtual networks for lateral movement analysis and Traffic Analytics visualization. The solution must use Microsoft's current supported flow-logging mechanism and avoid deprecated features. You need to recommend a logging solution.
+
+**What should you recommend?**
+- A. Enable NSG flow logs on every subnet's network security group and send them to Log Analytics
+- B. Enable Virtual Network (VNet) flow logs via Azure Network Watcher, store them in an Azure Storage account, and enable Traffic Analytics
+- C. Enable Azure Bastion diagnostic logs on all 12 virtual networks
+- D. Deploy network virtual appliances in every subnet to capture packet headers
+
+### Q103
+
+A company manages 300 Windows and Linux VMs across Azure and on-premises (via Azure Arc). Different teams need Windows Security Events sent to Microsoft Sentinel and IIS/Syslog performance counters sent to a separate central Log Analytics workspace. The solution must use the current supported monitoring agent and avoid legacy agents. You need to recommend a collection architecture.
+
+**What should you recommend?**
+- A. Install the Log Analytics agent (MMA) on all VMs and configure workspace-level data sources
+- B. Install the Azure Monitor Agent (AMA) on all VMs and create Data Collection Rules (DCRs) targeting each destination
+- C. Enable Azure Diagnostics extension (WAD/LAD) and forward logs through Event Hubs
+- D. Configure Activity Log diagnostic settings at the subscription level
+
+### Q104
+
+An enterprise needs continuous visibility into its security posture across 20 Azure subscriptions, including a quantified security score, prioritized misconfiguration remediation, and compliance tracking against PCI-DSS and ISO 27001. You need to recommend a governance and security posture solution.
+
+**What should you recommend?**
+- A. Azure Advisor Security recommendations only
+- B. Microsoft Defender for Cloud (Cloud Security Posture Management and Regulatory Compliance standards)
+- C. Azure Policy with only the Audit effect on resource tags
+- D. Microsoft Entra Access Reviews
+
+### Q105 (Choose two)
+
+A data governance team must discover, classify, and label sensitive customer data (PII and credit card numbers) across Azure Data Lake Storage Gen2, Azure SQL Database, and Amazon S3, and provide a searchable business glossary for data analysts. **Which two capabilities or components should you recommend?** *(Choose two.)*
+
+- A. Microsoft Purview Data Map and Unified Catalog for automated scanning, classification, and glossary
+- B. Microsoft Purview Information Protection sensitivity labels applied to discovered assets
+- C. Azure Policy Modify tasks on storage accounts
+- D. Azure Key Vault Managed HSM
+- E. Azure Network Watcher Connection Monitor
+
+---
+
+### Domain 2 Gap-Fill (Q106–Q110)
+
+### Q106
+
+A data engineering team is building a big data analytics lake on Azure. Workloads using Apache Spark and Azure Databricks require atomic directory renames, hierarchical directory structures, and fine-grained POSIX-style Access Control Lists (ACLs) at the folder and file level in addition to Azure RBAC. You need to recommend a storage solution.
+
+**What should you recommend?**
+- A. Standard GPv2 storage account with flat Blob Storage (hierarchical namespace disabled)
+- B. Azure Data Lake Storage Gen2 (Standard GPv2 storage account with hierarchical namespace enabled)
+- C. Azure Table Storage
+- D. Azure Queue Storage
+
+### Q107
+
+A gaming company is designing a Cosmos DB for NoSQL container to store player telemetry events (100,000 events/sec at peak, near-zero overnight, average item size 4 KB). Queries always filter by `playerId`, and there are millions of distinct players. The team wants to avoid hot partitions and minimize cost during idle hours without manual scaling. You need to recommend the partition key and throughput model.
+
+**What should you recommend?**
+- A. Partition key `/eventDate` with Provisioned throughput
+- B. Partition key `/playerId` with Autoscale provisioned throughput
+- C. Partition key `/gameRegion` (5 values) with Serverless throughput
+- D. Partition key `/playerId` with Strong consistency
+
+### Q108
+
+A company is migrating an on-premises PostgreSQL 16 application that uses vector similarity search (`pgvector`) and requires zone-redundant high availability, automated backups, and minimal operational overhead. You need to recommend a database service.
+
+**What should you recommend?**
+- A. PostgreSQL installed on two Azure VMs with manual streaming replication
+- B. Azure Database for PostgreSQL Flexible Server with zone-redundant HA
+- C. Azure SQL Database General Purpose
+- D. Azure Cosmos DB for Table
+
+### Q109
+
+An organization wants a unified SaaS analytics platform where data engineers, data scientists, and Power BI analysts work from a single copy of Parquet/Delta data in OneLake—eliminating separate ETL copies between a data lake, Spark, a T-SQL warehouse, and Power BI import models. You need to recommend a platform.
+
+**What should you recommend?**
+- A. Azure Data Box + Azure File Sync
+- B. Microsoft Fabric (OneLake, Lakehouse/Warehouse, and Power BI DirectLake)
+- C. Azure SQL Managed Instance + Azure Cache for Redis
+- D. Azure Batch + Azure Table Storage
+
+### Q110
+
+Analysts need to run ad-hoc T-SQL queries directly over 5 TB of Parquet files stored in Azure Data Lake Storage Gen2 a few times per week. They must pay only per TB of data processed, with zero provisioned cluster cost when idle. You need to recommend a query engine.
+
+**What should you recommend?**
+- A. Azure Synapse Analytics dedicated SQL pool
+- B. Azure Synapse Analytics serverless SQL pool
+- C. Azure SQL Database Business Critical
+- D. Azure HDInsight Hadoop cluster running 24/7
+
+---
+
+### Domain 3 Gap-Fill (Q111–Q114)
+
+### Q111
+
+An architecture consists of an Azure App Service Web App (SLA 99.95%) calling an Azure SQL Database (SLA 99.99%) synchronously in a single region. Management asks if deploying the Web App and SQL Database in an active-active dual-region setup (with Azure Front Door, SLA 99.99%, routing to both independent regional stacks) improves or lowers the composite availability compared to the single-region serial stack. **What is the approximate composite SLA of the single-region serial stack?**
+
+- A. 99.99% (determined by the highest component)
+- B. 99.94% ($0.9995 \times 0.9999 \approx 0.9994$)
+- C. 99.99995% (determined by parallel redundancy)
+- D. 99.95% (determined by the lowest component)
+
+### Q112
+
+A company has 40 on-premises Hyper-V VMs and 5 SQL Server instances that must be backed up to Azure with application-consistent snapshots, granular item recovery, and a local disk cache for fast recent restores before vaulting to Azure. You need to recommend an on-premises backup component.
+
+**What should you recommend?**
+- A. Microsoft Azure Recovery Services (MARS) agent installed on the Hyper-V hosts
+- B. Microsoft Azure Backup Server (MABS) connected to an Azure Recovery Services vault
+- C. AzCopy scheduled via Windows Task Scheduler to Blob Storage
+- D. Azure Backup vault for Blobs
+
+### Q113
+
+A platform team runs stateful workloads on Azure Kubernetes Service (AKS) using Azure Disks as persistent volumes. Compliance requires daily backups of both Kubernetes cluster state (deployments, configmaps) and persistent volume snapshots, stored in a Backup vault and restorable to another AKS cluster. You need to recommend a solution.
+
+**What should you recommend?**
+- A. Azure Site Recovery Azure-to-Azure on the underlying VMSS nodes
+- B. Azure Backup for AKS using the Backup extension and a Backup vault
+- C. Blob soft delete on the AKS node resource group
+- D. Container Insights in Azure Monitor
+
+### Q114 (Yes/No — Does this meet the goal?)
+
+A financial application uses Azure SQL Database Business Critical in East US. Business requirements state that **in the event of a complete East US regional outage, the application must fail over to West US with zero data loss (RPO = 0) and unchanged connection strings**.
+
+**Proposed solution:** Configure an Azure SQL auto-failover group between East US and West US and point the application to the failover group read-write listener endpoint.
+
+**Does this solution meet the goal?**
+- A. Yes
+- B. No
+
+---
+
+### Domain 4 Gap-Fill (Q115–Q120)
+
+### Q115
+
+A central networking team manages 50 spoke VNets across 18 subscriptions connected to a central hub VNet. The team needs to automate hub-and-spoke topology creation and enforce mandatory security rules (blocking high-risk ports like 22/3389 from the internet) that **cannot be overridden** by spoke subscription owners' NSGs. You need to recommend a service.
+
+**What should you recommend?**
+- A. Manual VNet peering + NSGs in each spoke resource group
+- B. Azure Virtual Network Manager (AVNM) with connectivity configurations and Security Admin Rules
+- C. Azure Traffic Manager with priority routing
+- D. Azure Bastion Standard in one spoke VNet
+
+### Q116
+
+A team is building an event-driven Python API and queue processor on Azure Functions. It must connect privately to an Azure SQL Database over a VNet, scale to zero when idle to minimize cost, and keep 2 warm instances for the HTTP trigger to avoid cold starts. You need to recommend a hosting plan.
+
+**What should you recommend?**
+- A. Azure Functions Consumption plan (classic)
+- B. Azure Functions Flex Consumption plan with VNet integration and always-ready HTTP instances
+- C. Azure App Service Free (F1) tier
+- D. Azure Batch low-priority pool
+
+### Q117
+
+An integration team needs a low-code workflow engine with 400+ built-in connectors (SAP, Salesforce, ServiceNow, SQL) that runs inside a VNet for private backend access, supports both stateful and stateless workflows, and deploys as a single-tenant resource via CI/CD. You need to recommend a service.
+
+**What should you recommend?**
+- A. Azure Logic Apps Consumption (multi-tenant)
+- B. Azure Logic Apps Standard (single-tenant) with VNet integration
+- C. Azure Durable Functions without connectors
+- D. Azure Data Factory mapping data flows
+
+### Q118
+
+A global microservices team runs AKS clusters in East US and West Europe. Both clusters must pull container images locally with low latency, and the container registry must block public internet access using private endpoints. You need to recommend a registry tier and configuration.
+
+**What should you recommend?**
+- A. Azure Container Registry Basic tier
+- B. Azure Container Registry Standard tier
+- C. Azure Container Registry Premium tier with geo-replication and Private Link (private endpoints)
+- D. Docker Hub public repository
+
+### Q119
+
+A retail enterprise has 80 branch offices across North America and Europe, 12 Azure VNets across 3 regions, and both ExpressRoute circuits and Site-to-Site VPNs. Branches must communicate with each other and with Azure VNets (any-to-any) through a managed global transit hub with integrated Azure Firewall security. You need to recommend a networking architecture.
+
+**What should you recommend?**
+- A. Point-to-Site VPN from every branch to every VNet
+- B. Azure Virtual WAN with secured virtual hubs
+- C. Manual full-mesh VNet peering without gateways
+- D. Azure Application Gateway v2 in each branch
+
+### Q120 (Ordering / Drag-and-drop)
+
+You are configuring private, hybrid DNS resolution so that **on-premises clients over ExpressRoute** can resolve the private IP of an Azure Storage account that uses a **Private Endpoint** (`privatelink.blob.core.windows.net`) without deploying custom DNS forwarder VMs.
+
+**Put the following four steps in the correct dependency order:**
+1. Deploy an **Azure DNS Private Resolver** with an inbound endpoint in the hub VNet.
+2. Create a **Private Endpoint** for the Storage account and disable public network access.
+3. Link the **`privatelink.blob.core.windows.net` Private DNS zone** to the hub VNet.
+4. Configure **conditional forwarding** on the on-premises DNS servers for `blob.core.windows.net` to the DNS Private Resolver's inbound endpoint IP.
+
+- A. 2 → 3 → 1 → 4
+- B. 4 → 1 → 3 → 2
+- C. 1 → 4 → 2 → 3
+- D. 3 → 4 → 2 → 1
+
+---
+
+### Case Study 1 — Fabrikam Global Retail (Q121–Q125)
+
+**Company Overview**
+Fabrikam Global Retail operates an e-commerce platform and 120 physical stores across North America and Europe. It is migrating from on-premises datacenters to Azure.
+
+**Existing Environment**
+- **Identity:** On-premises AD DS (`fabrikam.local`). Company policy strictly prohibits storing password hashes in the cloud.
+- **Applications:** A customer-facing e-commerce web app (HTTP/HTTPS, REST APIs, Redis session state) and an internal store-inventory SQL Server 2019 database using SQL Server Agent jobs.
+- **Data:** Product images and 10-year financial audit PDFs (must be WORM-immutable, rarely read after 90 days).
+
+**Planned Changes & Requirements**
+1. **R1 (Identity):** Employees must sign in with corporate AD DS credentials; no password hashes in Entra ID. Customers must self-register with email or Google accounts.
+2. **R2 (Data & Protection):** Migrate the inventory SQL database with SQL Agent jobs and **no OS patching**. Store 10-year audit PDFs at lowest cost with WORM immutability.
+3. **R3 (Continuity):** The e-commerce web tier must be active-active across East US and West Europe, survive a full region outage with automatic traffic failover, and mitigate volumetric L3/L4 DDoS attacks on public IPs.
+4. **R4 (Governance):** All current and future Azure subscriptions must enforce allowed regions (`eastus`, `westeurope`) and require a `CostCenter` tag.
+
+---
+
+### Q121 (Case Study 1)
+
+You need to satisfy **R1** (employees with no password hashes in cloud; customers self-registering with email/Google). **What should you recommend?**
+
+- A. Password Hash Synchronization (PHS) for employees; Microsoft Entra B2B guests for customers
+- B. Pass-through Authentication (PTA) for employees; Microsoft Entra External ID (external tenant) for customers
+- C. AD FS for customers; Microsoft Entra Domain Services for employees
+- D. Cloud Sync with PHS for employees; AD DS local accounts for customers
+
+### Q122 (Case Study 1 — Yes/No)
+
+To satisfy **R2** (SQL Agent jobs + no OS patching), an architect proposes migrating the store-inventory database to **Azure SQL Database General Purpose**.
+
+**Does this solution meet the goal?**
+- A. Yes
+- B. No
+
+### Q123 (Case Study 1)
+
+To satisfy **R2** for the 10-year financial audit PDFs at lowest cost with WORM immutability, **what should you recommend?**
+
+- A. Azure Blob Storage with lifecycle management to Archive tier after 90 days and a time-based retention immutability policy
+- B. Azure Files Premium with a ReadOnly resource lock
+- C. Azure Blob Storage Hot tier with GRS and no immutability policy
+- D. Azure Managed Disks (Ultra Disk) snapshots
+
+### Q124 (Case Study 1)
+
+To satisfy **R3** (active-active global HTTP e-commerce across East US and West Europe with automatic regional failover and L7 WAF), **which global entry point should you recommend?**
+
+- A. Azure Load Balancer (Standard)
+- B. Azure Application Gateway v2 in East US only
+- C. Azure Front Door Premium with WAF and health probes
+- D. Azure Bastion
+
+### Q125 (Case Study 1 — Choose two)
+
+To satisfy **R4** (enforce allowed regions and `CostCenter` tag across all current and future subscriptions) and **R3** (volumetric L3/L4 DDoS protection on public IPs), **which two services should you include?** *(Choose two.)*
+
+- A. Azure Policy initiative assigned at the root Management Group scope
+- B. Azure DDoS Protection (Network Protection or IP Protection)
+- C. Azure Policy assigned manually per resource group
+- D. Azure Advisor Cost recommendations
+- E. Azure Traffic Manager

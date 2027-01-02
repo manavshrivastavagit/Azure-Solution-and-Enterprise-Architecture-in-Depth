@@ -1,4 +1,4 @@
-# AZ-305 Practice Pack — 100 Questions, Answer Key, Patterns & Cheat Sheet
+# AZ-305 Practice Pack — 125 Questions, Case Study, Answer Key, Patterns & Cheat Sheet
 
 This folder is the practice arm of the [AZ-305 14-day plan](../AZ-305-14-Day-Study-Plan.md). Everything here is aligned to **Exam AZ-305: Designing Microsoft Azure Infrastructure Solutions** (skills measured as of the **17 Apr 2026** update).
 
@@ -6,7 +6,7 @@ This folder is the practice arm of the [AZ-305 14-day plan](../AZ-305-14-Day-Stu
 
 | File | What it is | When to use it |
 |------|-----------|----------------|
-| **[Question-Bank.md](./Question-Bank.md)** | **100 original exam-style questions** (Q1–Q100) with scenarios, constraints, and four options each | After each domain's study day, then as full timed sets |
+| **[Question-Bank.md](./Question-Bank.md)** | **125 original exam-style questions** (Q1–Q100 Core Bank + Q101–Q125 Gap-Fill, Multi-Format & Case Study) | After each domain's study day, then as full timed sets |
 | **[Answer-Key.md](./Answer-Key.md)** | Correct answer, why it is right, why each distractor is wrong, and the **exam signal** to recognize next time | Immediately after each block; log misses in [`../../TRACKER.md`](../../TRACKER.md) |
 | **[Exam-Patterns.md](./Exam-Patterns.md)** | The recurring question archetypes, qualifier words, distractor construction, case-study and timing strategy | Read **before** your first attempt; re-read on Day 12 |
 | **[Cheat-Sheet.md](./Cheat-Sheet.md)** | One-page decision matrices, numbers, and traps for all four domains | Daily recall; last 48 hours before the exam |
@@ -15,7 +15,7 @@ This folder is the practice arm of the [AZ-305 14-day plan](../AZ-305-14-Day-Stu
 
 **No — and you should not study leaked "real" questions.** Microsoft's candidate agreement makes live exam content confidential. Dump sites that claim to sell actual questions are copyright-problematic, frequently outdated, and teach wrong answers. What is in this pack instead:
 
-- **100 original questions written in the real exam's style** — scenario-first, four plausible Azure options, one constraint that decides the answer — distributed in the published domain weights.
+- **125 original questions written in the real exam's style** — scenario-first, four plausible Azure options, one constraint that decides the answer — distributed in the published domain weights (Q1–Q100 core bank + Q101–Q125 gap-fill, multi-format & Case Study 1).
 - **Patterns and qualifiers** cross-checked against multiple public AZ-305 study guides and the official Microsoft Learn study guide.
 - **Every technical fact validated against Microsoft Learn documentation** (December 2026). Product names and limits change — when in doubt, the Microsoft Learn doc wins.
 
@@ -29,7 +29,8 @@ This gives you what the exam actually tests (decision-making under constraints) 
 | Design data storage solutions | 20–25% | Q29–Q50 | 22 |
 | Design business continuity solutions | 15–20% | Q51–Q67 | 17 |
 | Design infrastructure solutions | 30–35% | Q68–Q100 | 33 |
-| **Total** | | **Q1–Q100** | **100** |
+| Gap-fill, multi-format & Case Study 1 (all domains) | Mixed | Q101–Q125 | 25 |
+| **Total** | | **Q1–Q125** | **125** |
 
 ## How to plug this into the 14-day plan
 
@@ -40,7 +41,7 @@ This gives you what the exam actually tests (decision-making under constraints) 
 | Day 7 | Business continuity | Q51–Q67 | ≥ 14/17 (80%) |
 | Day 11 | Infrastructure | Q68–Q100 | ≥ 26/33 (80%) |
 | Day 12 | Practice exam #1 | Q1–Q100 in **90 minutes**, mixed, no notes | ≥ 75% |
-| Day 13 | Repair + practice exam #2 | All questions you got wrong or guessed, then any unused questions from a second pass (randomize order) | ≥ 85% on the retry set |
+| Day 13 | Repair + practice exam #2 | All missed/guessed items + **Q101–Q125** (gap-fill, multi-select, Yes/No, ordering & Case Study 1) | ≥ 85% on the retry + gap-fill set |
 
 **Recommended test conditions:** 100 questions in 90 minutes (about 54 seconds each; case studies take longer, short ones less). No notes, no searching. Mark guesses with "G" in your error log — a lucky guess is a gap.
 
@@ -69,6 +70,6 @@ Public pattern cross-checks (used for question archetypes, qualifier words, and 
 
 ## Version
 
-- Written and validated: **31 Dec 2026**.
+- Written and validated: **31 Dec 2026**; gap-fill, 2026/2027 service updates, multi-format items & Case Study 1 added **2 Jan 2027**.
 - Scope: AZ-305, skills measured as of 17 Apr 2026.
 - Companion: AZ-104 practice coverage is folded into the [AZ-104 decision tables](../../az-104/decision-tables/) — a separate AZ-104 bank can be added the same way if needed.

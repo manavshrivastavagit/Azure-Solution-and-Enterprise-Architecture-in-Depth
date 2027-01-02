@@ -48,10 +48,10 @@
 |------|--------|---------------------|
 | **Metrics** | Platform metrics (default, 93 days), custom metrics | Azure Monitor metrics explorer, metric alerts, autoscale, exported via diagnostic settings to Log Analytics/Event Hubs/Storage |
 | **Activity log** | Control-plane operations on subscription (who did what, when) | Portal, export via diagnostic setting to Log Analytics / Storage / Event Hubs |
-| **Resource logs** | Service-level logs (Key Vault audit, NSG flow logs, App Service HTTP logs) via **diagnostic settings** | Log Analytics, Storage, Event Hubs, partner |
-| **VM / guest logs & metrics** | Azure Monitor Agent + **Data Collection Rules (DCR)** | Log Analytics (AMMA), VM Insights |
+| **Resource logs** | Service-level logs (Key Vault audit, VNet flow logs, App Service HTTP logs) via **diagnostic settings** | Log Analytics, Storage, Event Hubs, partner |
+| **VM / guest logs & metrics** | Azure Monitor Agent (AMA) + **Data Collection Rules (DCR)** (replaces retired MMA) | Log Analytics, VM Insights, Sentinel |
 | **Application traces** | Application Insights (workspace-based) | Log Analytics |
-| **Network logs** | NSG flow logs / VNet flow logs, Network Watcher | Storage, Log Analytics, Sentinel |
+| **Network logs** | **VNet flow logs** (replaces retiring NSG flow logs — Sep 2027), Network Watcher | Storage, Log Analytics (Traffic Analytics), Sentinel |
 
 | Requirement | Recommend |
 |-------------|-----------|

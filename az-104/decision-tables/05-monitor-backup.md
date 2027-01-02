@@ -8,7 +8,7 @@
 |------|-----------|-----------|-----------------|
 | **Metrics** | Numeric time-series (CPU %, requests, latency) | Platform metrics: **93 days** | Metrics Explorer, metric alerts, autoscale rules, workbooks |
 | **Activity log** | Subscription-level control-plane events (who changed/deleted what) | 90 days in portal; export for longer | Activity log alerts (e.g., "VM deleted", service health), Export |
-| **Resource logs** | Service-specific logs (e.g., Key Vault audit, NSG flow, App Service HTTP logs) | Depends on destination | Diagnostic settings → Log Analytics / Storage / Event Hubs / partner |
+| **Resource logs** | Service-specific logs (e.g., Key Vault audit, VNet flow logs, App Service HTTP logs) | Depends on destination | Diagnostic settings → Log Analytics / Storage / Event Hubs / partner (note: NSG flow logs retiring Sep 2027; use **VNet flow logs**) |
 | **Log Analytics** | Workspace where logs are queried with **KQL** | Default 30 days, configurable up to **730 days**; archive tier for longer | Log queries, log alerts, Sentinel, workbooks |
 | **Application Insights** | App-level telemetry (requests, dependencies, exceptions, traces) | Backed by Log Analytics workspace | App performance, availability tests, failures |
 | **VM insights / Container insights** | Guest performance + dependency maps | Via DCR to Log Analytics | VM/Container monitoring |
@@ -76,7 +76,7 @@
 | Vault | Protects |
 |-------|----------|
 | **Recovery Services vault** | Azure VMs, SQL Server in Azure VMs, SAP HANA in Azure VMs, Azure Files (shares), on-prem servers/files (MARS agent, MABS, DPM), SQL on-prem? (via MABS/DPM) |
-| **Backup vault** | Azure Blobs (vaulted backup), Managed Disks (operational backup), PostgreSQL/MySQL Flexible Server, AKS? (verify current workload support) |
+| **Backup vault** | Azure Blobs (vaulted backup), Managed Disks (operational backup), PostgreSQL/MySQL Flexible Server, **AKS** (cluster state + persistent volumes) |
 
 **Signals:** "back up an Azure VM" → Recovery Services vault; "back up a storage account's blobs" → Backup vault; "back up a PostgreSQL Flexible Server" → Backup vault.
 

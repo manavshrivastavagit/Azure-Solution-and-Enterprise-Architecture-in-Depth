@@ -75,7 +75,8 @@
 | Group VMs by role and reference in NSG rules | **Application Security Group (ASG)** |
 | Inspect outbound FQDN / threat intel / DNAT / centralized egress | **Azure Firewall** (Standard/Premium; Premium adds IDPS/TLS inspection/URL filtering) |
 | Block SQL injection / OWASP attacks at the edge | **WAF** on Front Door or Application Gateway (OWASP managed rules, custom rules, bot protection) |
-| DDoS protection beyond platform | **Azure DDoS Protection Standard** (adaptive tuning, attack telemetry, cost protection) |
+| DDoS protection beyond platform | **Azure DDoS Protection** (**Network Protection** for VNets/up to 100 public IPs vs **IP Protection** per-IP; adaptive tuning, attack telemetry, cost protection) |
+| Multi-VNet topology & mandatory org rules | **Azure Virtual Network Manager (AVNM)** (hub-and-spoke/mesh at scale + **Security Admin Rules** evaluated before NSGs) |
 | No public IP on VMs; browser RDP/SSH | **Azure Bastion** |
 | Admin access without opening ports, per-VM | Defender for Cloud **JIT VM access** |
 | Enforce TLS and certificate standards for in-flight traffic | App Gateway/Front Door TLS policy + end-to-end TLS; API Management |

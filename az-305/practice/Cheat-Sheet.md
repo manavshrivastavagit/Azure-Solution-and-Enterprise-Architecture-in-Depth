@@ -32,7 +32,7 @@
 | Legacy app needs LDAP/Kerberos/NTLM/domain join, no on-prem DCs | **Microsoft Entra Domain Services** |
 | Publish on-prem web app over HTTPS with no inbound firewall ports (Kerberos/WIA) | **Application Proxy** (+ KCD) |
 | MFA, block legacy auth, require compliant device, location-based rules | **Conditional Access** (P1) |
-| Sign-in/user risk, PIM, access reviews, Identity Protection | P2 (Identity Protection, PIM) |
+| Sign-in/user risk policies, Identity Protection, PIM, access reviews | **Entra ID P2** (Identity Protection: user risk + sign-in risk Conditional Access) |
 | Phishing-resistant passwordless admin sign-in | **Passkeys (FIDO2)** + Conditional Access authentication strength |
 | SaaS app used by users from many customer tenants | **Multitenant app registration** + consent + app roles |
 | On-prem AD users access Azure apps | Entra Connect Sync / Cloud Sync |
@@ -85,6 +85,8 @@
 | Chargeback by department | **Tags** (not inherited by default; use Modify policy) + Cost Management |
 | Alert on spend thresholds | **Budgets** (actual + forecasted alerts → email/action group) |
 | Recommendations to cut waste | Azure Advisor |
+| Cloud security posture (CSPM), Secure Score, regulatory compliance | **Microsoft Defender for Cloud** |
+| Data governance, data map, catalog, sensitivity labels across estates | **Microsoft Purview** |
 
 **Hierarchy:** management group → subscription → resource group → resource (RBAC/Policy inherit down). MGs = governance/cost grouping; subscriptions = scale/quota + billing; RGs = lifecycle boundary; resources belong to exactly one RG.
 
@@ -104,10 +106,10 @@
 | Update recipients once for many alert rules | One **action group** referenced by all alert rules |
 | Suppress alerts during maintenance | **Alert processing rule** |
 | App request failures, latency, dependencies, traces | **Application Insights** |
-| VM guest CPU/memory/process/dependency map | **VM Insights** (Azure Monitor Agent + DCR) |
+| VM guest CPU/memory/process/dependency map | **VM Insights** (**Azure Monitor Agent (AMA)** + **Data Collection Rules (DCR)**; legacy MMA/OMS retired) |
 | Kubernetes monitoring | **Container Insights** |
 | Dashboards across subscriptions | Workbooks / Managed Grafana |
-| Network connectivity tests | Network Watcher: IP flow verify, next hop, connection troubleshoot/monitor |
+| Network connectivity & traffic logging | Network Watcher: IP flow verify, next hop, connection monitor; **VNet flow logs** (NSG flow logs retiring Sep 2027; new creation blocked) |
 
 **Numbers:** platform metrics **93 days** · activity log **90 days** in portal (export for longer) · Log Analytics interactive retention default **30 days**, up to **730 days** (+ archive tier) · Azure Monitor Agent collects via **data collection rules (DCR)**.
 
@@ -182,9 +184,10 @@
 | High-performance NFS/SMB (SAP HANA, HPC, sub-ms) | **Azure NetApp Files** |
 | Local LAN-speed cache + central cloud share + tiering | **Azure File Sync** (cloud endpoint + server endpoints + cloud tiering) |
 | Simple cheap key-value NoSQL, fixed schema | **Table Storage** |
-| Global JSON NoSQL, multi-region writes, low latency | **Cosmos DB for NoSQL** |
+| Big data analytics lake, hierarchical namespace, atomic renames, POSIX ACLs + RBAC | **Azure Data Lake Storage Gen2 (ADLS Gen2)** |
+| Global JSON/multi-model NoSQL, multi-region writes, low latency | **Cosmos DB** (NoSQL, MongoDB, Cassandra, Gremlin, Table APIs) |
 
-**Cosmos DB consistency (strongest → weakest):** Strong → Bounded staleness → **Session (default; read your own writes)** → Consistent prefix → Eventual. Multi-region writes require non-strong levels; partition key must be high-cardinality and is immutable once chosen.
+**Cosmos DB consistency (strongest → weakest):** Strong → Bounded staleness → **Session (default; read your own writes)** → Consistent prefix → Eventual. Multi-region writes require non-strong levels. **Partition key:** high-cardinality, even distribution, immutable once chosen (20 GB logical partition max). **Throughput:** Provisioned (predictable), Autoscale (spiky), Serverless (dev/intermittent).
 
 ### 2.3 Integration & analytics
 
@@ -217,7 +220,9 @@
 | Cosmos DB | Periodic or continuous backup (PITR) | Multi-region replication | **Multi-region writes** + conflict resolution |
 | AKS | Backup extension / third-party | Zones + multiple node pools | Multi-region active-active behind Front Door/TM |
 
-**Vault rule:** VMs, SQL in VM, SAP HANA in VM, Azure Files, on-prem agents → **Recovery Services vault**. Blobs, disks/operational, PostgreSQL/MySQL Flexible Server, newer workloads → **Backup vault**.
+**Vault rule:** VMs, SQL in VM, SAP HANA in VM, Azure Files, on-prem agents (MARS for files/folders; MABS/DPM for app-aware VMs/SQL) → **Recovery Services vault**. Blobs, disks/operational, PostgreSQL/MySQL Flexible Server, AKS → **Backup vault**.
+
+**Composite SLA:** Serial dependencies multiply ($SLA_{\text{total}} = SLA_1 \times SLA_2$); parallel active-active redundancy raises availability ($1 - (1 - SLA)^n$). Example: two 99.95% regions active-active = $1 - 0.0005^2 = 99.999975\%$.
 
 | Requirement | Recommend |
 |-------------|-----------|
@@ -255,8 +260,8 @@
 | One-off/short-lived containers, no orchestration, per-second billing | **Azure Container Instances** |
 | Private container registry | **Azure Container Registry** (Premium: private endpoint, geo-replication, content trust) |
 | Sporadic event-driven tasks, pay per execution, cold start OK | **Functions Consumption** (+ Event Grid trigger) |
-| Functions: no cold start, VNet, continuous, long timeout | **Functions Premium** (always-ready, VNet) |
-| Functions: new, VNet, scale-to-zero, faster scaling | Flex Consumption |
+| Functions: VNet, scale-to-zero, per-function scaling, optional always-ready instances | **Functions Flex Consumption** (recommended serverless VNet plan) |
+| Functions: no cold start, VNet, continuous, long timeout, custom containers | **Functions Premium** (always-ready, VNet) |
 | Long-running stateful code-first workflow | **Durable Functions** |
 | Low-code workflow, 400+ connectors, approvals | **Logic Apps** |
 | Thousands of independent parallel tasks, interruption OK, cost first | **Azure Batch** with low-priority nodes |
@@ -278,7 +283,7 @@
 | Hybrid connection without opening firewall ports | Azure Relay |
 | API gateway: rate limits/quotas, subscription keys, JWT validation, transformation, developer portal, self-hosted gateway | **API Management** |
 | Central config, per-environment labels, feature flags, Key Vault refs | **App Configuration** |
-| Distributed cache: sessions, sorted-set leaderboard, survive node failure | **Azure Managed Redis / Azure Cache for Redis** |
+| Distributed cache: sessions, sorted-set leaderboard, survive node failure | **Azure Managed Redis** (successor to retiring Azure Cache for Redis) |
 | Cache public HTTP content globally | Front Door caching |
 | Deny out-of-band changes to deployed resources + delete protection | **Deployment Stacks** with deny-settings + deletion protection |
 | Preview IaC changes / reusable versioned templates | Bicep `what-if` / Template Specs |
@@ -315,6 +320,8 @@
 | On-prem ↔ Azure DNS resolution | Private DNS zones + **Azure DNS Private Resolver** / DNS forwarding |
 | Web app outbound calls into VNet | VNet integration |
 | Inspect outbound FQDN, threat intel, DNAT, centralized egress | Azure Firewall (Basic/Standard/Premium) |
+| Manage hub-and-spoke / mesh VNets at scale + org-wide **security admin rules** (evaluated before NSGs) | **Azure Virtual Network Manager (AVNM)** |
+| Volumetric L3/L4 DDoS mitigation (all VNets in sub vs specific public IPs) | **Azure DDoS Protection** (Network Protection = up to 100 public IPs/plan; IP Protection = per-IP) |
 
 **Design facts:** peering is **non-transitive**; VNets/subnets reserve **5 IPs** per subnet; NSG is stateful, default inbound allows VNet + Azure Load Balancer and denies everything else at 65500; NSG can attach to subnet and NIC, both apply; UDR overrides system/BGP routes (longest prefix match first, then UDR > BGP > system); next hops = VirtualNetworkGateway, VirtualNetwork, Internet, VirtualAppliance, None; Application Gateway is regional, Front Door is global; Standard LB + Standard public IP SKU matching required.
 
@@ -360,6 +367,7 @@
 | Azure Files geo-redundancy | Standard SMB shares only (GRS/GZRS); **no read access to secondary**; premium/SSD = LRS/ZRS |
 | Azure Files share snapshots max | 200 |
 | Standard LB / App Gateway / Front Door | L4 / regional L7 / global L7 |
+| Key Vault soft delete / Cosmos DB item & partition max | 90 d default (7–90 configurable) / 2 MB item, 20 GB logical partition |
 
 ---
 
@@ -386,4 +394,4 @@
 19. 7-year immutable logs never queried → **Storage + immutability**; SIEM only Event Hubs → **diagnostic settings → Event Hubs**; single workspace + per-resource visibility → **resource-context access**; delete alert → **activity log alert**; one place for recipients → **one action group**.
 20. Fastest migration path → **rehost with Azure Migrate**; huge data + slow link → **Data Box**; SQL low-downtime to MI → **Managed Instance link**.
 
-> Validated against Microsoft Learn documentation on 31 Dec 2026. Service features, SKUs, and limits change — if the exam wording conflicts with an old memory, trust the current Microsoft Learn page.
+> Validated against Microsoft Learn documentation on 2 Jan 2027. Service features, SKUs, and limits change — if the exam wording conflicts with an old memory, trust the current Microsoft Learn page.

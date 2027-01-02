@@ -67,6 +67,7 @@
 | Availability Zones across services | 99.99% |
 | Azure SQL DB Business Critical | Zone-redundant by default |
 | Azure Backup | 99.9% for vault operations (SLA not a data-protection guarantee — immutability/soft delete are) |
+| **Composite SLA** | Serial dependencies multiply ($SLA_{\text{total}} = SLA_1 \times SLA_2$); parallel active-active redundancy raises availability ($1 - (1 - SLA)^n$) |
 
 ## Add your own rows
 

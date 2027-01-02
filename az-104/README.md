@@ -13,6 +13,8 @@
 |------|-------|
 | Progress dashboard (checkboxes, scores, error log) | [`../TRACKER.md`](../TRACKER.md) |
 | 14-day study plan (suggested 15–28 Jan 2027, exam 29 Jan) | [`AZ-104-14-Day-Study-Plan.md`](./AZ-104-14-Day-Study-Plan.md) |
+| **65-question practice bank** (original exam-style, with Case Study & answer key) | [`practice/Question-Bank.md`](./practice/Question-Bank.md) · [`practice/Answer-Key.md`](./practice/Answer-Key.md) |
+| **Exam patterns & admin cheat sheet** | [`practice/Exam-Patterns.md`](./practice/Exam-Patterns.md) · [`practice/Cheat-Sheet.md`](./practice/Cheat-Sheet.md) |
 | AZ-305 plan (first in the sequence) | [`../az-305/AZ-305-14-Day-Study-Plan.md`](../az-305/AZ-305-14-Day-Study-Plan.md) |
 | AZ-305 decision tables (many apply here too) | [`../az-305/decision-tables/`](../az-305/decision-tables/) |
 

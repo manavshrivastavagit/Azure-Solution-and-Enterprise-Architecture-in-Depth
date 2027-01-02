@@ -11,7 +11,7 @@
 |------|-------|
 | Progress dashboard (checkboxes, scores, error log) | [`../TRACKER.md`](../TRACKER.md) |
 | 14-day study plan (31 Dec 2026 → 13 Jan 2027, exam 14 Jan) | [`AZ-305-14-Day-Study-Plan.md`](./AZ-305-14-Day-Study-Plan.md) |
-| **100-question practice bank** (original exam-style, with answer key) | [`practice/Question-Bank.md`](./practice/Question-Bank.md) · [`practice/Answer-Key.md`](./practice/Answer-Key.md) |
+| **125-question practice bank** (original exam-style, Case Study 1 & answer key) | [`practice/Question-Bank.md`](./practice/Question-Bank.md) · [`practice/Answer-Key.md`](./practice/Answer-Key.md) |
 | **Exam patterns & traps** (how stems are written, qualifiers, distractors, case-study routine) | [`practice/Exam-Patterns.md`](./practice/Exam-Patterns.md) |
 | **One-page cheat sheet** (decision matrices, numbers) | [`practice/Cheat-Sheet.md`](./practice/Cheat-Sheet.md) |
 | Daily decision tables | [`./decision-tables/`](./decision-tables/) |
@@ -31,12 +31,12 @@
 
 | Resource | What it gives you | When |
 |----------|-------------------|------|
-| [Question-Bank.md](./practice/Question-Bank.md) | 100 original scenario questions in the real exam's style (Q1–Q28 identity/governance/monitoring, Q29–Q50 data, Q51–Q67 continuity, Q68–Q100 infrastructure) | Domain blocks after Days 4, 6, 7, 11; full timed 90-minute set on Day 12 |
+| [Question-Bank.md](./practice/Question-Bank.md) | 125 original scenario questions in the real exam's style (Q1–Q28 identity/governance/monitoring, Q29–Q50 data, Q51–Q67 continuity, Q68–Q100 infrastructure, Q101–Q125 gap-fill, multi-format & Case Study 1) | Domain blocks after Days 4, 6, 7, 11; full timed 90-minute set (Q1–Q100) on Day 12; Q101–Q125 + misses on Day 13 |
 | [Answer-Key.md](./practice/Answer-Key.md) | Correct answer, why it is right, why every distractor is wrong, and the "exam signal" to look for | Review immediately after each block |
 | [Exam-Patterns.md](./practice/Exam-Patterns.md) | 5-step stem decode, qualifier decoder, 14 question archetypes, distractor taxonomy, case-study routine, timing | Read before first attempt; re-read Day 12 |
 | [Cheat-Sheet.md](./practice/Cheat-Sheet.md) | Decision matrices, numbers/defaults, last-24-hours rapid-fire | Daily recall; last 48 hours |
 
-> **Integrity note:** these 100 questions are **original** and validated against Microsoft Learn docs — they are not leaked live exam items (Microsoft's candidate agreement keeps real exam content confidential; "real question" dumps are unreliable and unsafe). The patterns are cross-checked across the official study guide and multiple public AZ-305 guides. See [`practice/README.md`](./practice/README.md).
+> **Integrity note:** these 125 questions are **original** and validated against Microsoft Learn docs (Jan 2027) — they are not leaked live exam items (Microsoft's candidate agreement keeps real exam content confidential; "real question" dumps are unreliable and unsafe). The patterns are cross-checked across the official study guide and multiple public AZ-305 guides. See [`practice/README.md`](./practice/README.md).
 
 ## Decision tables
 

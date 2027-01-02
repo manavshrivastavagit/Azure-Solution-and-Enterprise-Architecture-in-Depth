@@ -56,7 +56,7 @@ Use this playbook with [`Question-Bank.md`](./Question-Bank.md). Question refere
 | 11 | **Messaging fit** | "ordered per customer, DLQ, transactions" vs "millions/sec replay" vs "react to blob immediately" vs "cheapest decoupling" | Service Bus (sessions/DLQ); Event Hubs (partitions/consumer groups); Event Grid (push events); Queue Storage (cheap simple) | Q77–Q80 |
 | 12 | **Load balancer family** | "global vs regional", "HTTP vs TCP", "URL paths", "WAF", "internal SQL listener", "DNS endpoints incl. on-prem" | Front Door = global L7; Application Gateway = regional L7; Load Balancer = L4; Traffic Manager = global DNS | Q85–Q88 |
 | 13 | **Private vs service endpoint** | "no extra cost, one subnet" vs "no public endpoint, private IP, on-prem over ER" | Service endpoint + firewall = cheap subnet restriction; private endpoint + Private DNS zone = true private IP / disabled public access | Q90, Q91 |
-| 14 | **Hub-spoke routing & hybrid link** | "spokes must talk through firewall", "dedicated private circuit, SLA, deterministic" | UDR to firewall private IP + allow forwarded traffic + IP forwarding; ExpressRoute vs Site-to-Site VPN | Q92–Q94 |
+| 14 | **Hub-spoke routing & hybrid link** | "spokes must talk through firewall", "dedicated private circuit, SLA, deterministic" | UDR to firewall private IP + allow forwarded traffic + IP forwarding; ExpressRoute vs Site-to-Site VPN; AVNM at scale | Q92–Q94, Q115, Q119 |
 
 ---
 
@@ -85,7 +85,7 @@ Case studies in AZ-305 can carry several questions on one long brief (company ov
 4. **Choose the answer that breaks nothing and best satisfies the qualifier.** Do not add requirements the brief never stated.
 5. **Check the review screen** before leaving a section if the exam allows it; case-study answers are final once submitted.
 
-Practice with any long scenario: build the table, then answer the bank's related questions against it.
+Practice with **Case Study 1 (Fabrikam Global Retail, Q121–Q125)** in [`Question-Bank.md`](./Question-Bank.md): build the table, then answer Q121–Q125 against it.
 
 ---
 
@@ -94,9 +94,9 @@ Practice with any long scenario: build the table, then answer the bank's related
 | Type | How it appears | Strategy |
 |------|----------------|----------|
 | **Single-answer scenario** | Long stem, four options | Decode routine above; ~60–90 seconds |
-| **Choose two / three** | "Which two services should you include?" | Read whether each answer is **part of** a solution or a **complete** solution. Pick exactly the number requested. Often pairs are: compute + identity, backup + DR, network + DNS |
-| **Does this solution meet the goal? (Yes/No)** | A proposed change with a yes/no choice | Judge only the proposed solution against **every** stated requirement. Missing one requirement = No. These may be unreturnable — decide carefully, then commit |
-| **Drag-and-drop / ordering** | "Put the steps in order" | Dependency order: identity/network → data → compute → monitoring/governance; or create → configure → assign → validate |
+| **Choose two / three** | "Which two services should you include?" | Read whether each answer is **part of** a solution or a **complete** solution. Pick exactly the number requested. Often pairs are: compute + identity, backup + DR, network + DNS (see Q105, Q125) |
+| **Does this solution meet the goal? (Yes/No)** | A proposed change with a yes/no choice | Judge only the proposed solution against **every** stated requirement. Missing one requirement = No. These may be unreturnable — decide carefully, then commit (see Q114, Q122) |
+| **Drag-and-drop / ordering** | "Put the steps in order" | Dependency order: identity/network → data → compute → monitoring/governance; or create → configure → assign → validate (see Q120) |
 | **Hotspot / dropdown** | Select correct values in a table or diagram | Eliminate by scope (region/zone/global) and layer (L4/L7/DNS) first |
 | **Case study** | Long brief + multiple questions | Requirements table first; case-study answers often cannot be revisited |
 

@@ -1,8 +1,8 @@
-# Answer Key & Explanations — AZ-305 100-Question Practice Bank
+# Answer Key & Explanations — AZ-305 125-Question Practice Bank
 
 > Score yourself: **1 point per question** (no negative marking). Target ≥80% overall **and** ≥75% in every domain before exam day. Anything below 70% in a domain = repair that domain tomorrow before taking another full set.
 >
-> **Answer key at a glance**
+> **Answer key at a glance (Q1–Q100 Core Bank)**
 >
 > | Q | Ans | Q | Ans | Q | Ans | Q | Ans |
 |---|-----|---|-----|---|-----|---|-----|
@@ -31,6 +31,16 @@
 | 23 | A | 48 | B | 73 | A | 98 | B |
 | 24 | B | 49 | A | 74 | D | 99 | A |
 | 25 | B | 50 | B | 75 | A | 100 | C |
+
+> **Gap-Fill, Multi-Format & Case Study 1 (Q101–Q125)**
+>
+> | Q | Ans | Q | Ans | Q | Ans | Q | Ans | Q | Ans |
+> |---|-----|---|-----|---|-----|---|-----|---|-----|
+> | 101 | B | 106 | B | 111 | B | 116 | B | 121 | B |
+> | 102 | B | 107 | B | 112 | B | 117 | B | 122 | B (No) |
+> | 103 | B | 108 | B | 113 | B | 118 | C | 123 | A |
+> | 104 | B | 109 | B | 114 | B (No) | 119 | B | 124 | C |
+> | 105 | A, B | 110 | B | 115 | B | 120 | A | 125 | A, B |
 
 ---
 
@@ -644,3 +654,149 @@
 **Why C:** The App Service Migration Assistant and Azure Migrate's web app assessment/migration tooling assess on-premises ASP.NET and Java web apps for readiness, detect unsupported dependencies, and guide migration to App Service.
 **Why not the others:** A migrates servers/VMs. B migrates databases. D replicates servers for DR, not an App Service readiness/migration assessment.
 **Exam signal:** "assess and move web apps to App Service" → App Service migration tooling.
+
+---
+
+## Part 2 — Gap-Fill, Multi-Format & Case Study 1 (Q101–Q125)
+
+### Q101 — Correct answer: B
+
+**Why B:** Microsoft Entra ID Protection (included in Entra ID P2) evaluates sign-in risk and user risk in real time. Integrating sign-in risk (require MFA) and user risk (require secure password change) into Conditional Access automates remediation with minimal admin effort.
+**Why not the others:** A is reactive alerting, not automated prevention. C annoys users without targeting risk. D requires building/maintaining custom KQL and Logic Apps.
+**Exam signal:** "high-risk sign-in → MFA; high-risk user → password change" → Entra ID Protection + Conditional Access (P2).
+
+### Q102 — Correct answer: B
+
+**Why B:** Virtual Network (VNet) flow logs are the current supported flow-logging mechanism in Azure Network Watcher (NSG flow logs are retiring in September 2027 and new creation is blocked). VNet flow logs store flow records in Azure Storage and feed Traffic Analytics.
+**Why not the others:** A uses deprecated NSG flow logs. C only logs Bastion sessions, not VNet IP flows. D adds expensive NVAs across every subnet.
+**Exam signal:** "IP traffic flow logging + Traffic Analytics + current supported" → VNet flow logs.
+
+### Q103 — Correct answer: B
+
+**Why B:** Azure Monitor Agent (AMA) is the current unified monitoring agent (replacing the retired MMA/Log Analytics agent). Data Collection Rules (DCRs) let you route different event/performance streams from the same VM to different destinations (Sentinel vs separate Log Analytics workspace).
+**Why not the others:** A uses the retired MMA agent. C uses legacy diagnostics extensions. D captures subscription control-plane events, not guest OS Security Events/Syslog.
+**Exam signal:** "current agent + Azure & Arc VMs + route different logs to different workspaces" → AMA + DCRs.
+
+### Q104 — Correct answer: B
+
+**Why B:** Microsoft Defender for Cloud provides Cloud Security Posture Management (CSPM), Secure Score, prioritized security recommendations, and built-in regulatory compliance dashboards (PCI-DSS, ISO 27001, CIS, etc.) across subscriptions.
+**Why not the others:** A lacks regulatory compliance frameworks and full CSPM. C only audits tags. D is for periodic user access attestation.
+**Exam signal:** "Secure Score + CSPM + PCI-DSS/ISO 27001 compliance across subscriptions" → Microsoft Defender for Cloud.
+
+### Q105 — Correct answers: A, B
+
+**Why A & B:** Microsoft Purview Data Map & Unified Catalog scan multi-cloud/Azure sources (ADLS Gen2, Azure SQL, Amazon S3), automatically classify sensitive data (PII/PCI), and provide a business glossary. Purview Information Protection applies sensitivity labels to discovered assets.
+**Why not the others:** C tags Azure resources, not column/file-level data classification. D manages HSM keys. E monitors network connectivity.
+**Exam signal:** "multi-cloud data catalog + auto-classify PII + glossary + sensitivity labels" → Microsoft Purview.
+
+### Q106 — Correct answer: B
+
+**Why B:** Azure Data Lake Storage Gen2 (Standard GPv2 with hierarchical namespace enabled) provides true directories, atomic directory renames (critical for Spark/Databricks), and fine-grained POSIX ACLs combined with Azure RBAC.
+**Why not the others:** A simulates folders with flat prefixes (slow renames, no POSIX ACLs). C and D are key-value and queue services, not analytics file systems.
+**Exam signal:** "Spark/Databricks + atomic directory renames + POSIX ACLs" → ADLS Gen2 (hierarchical namespace).
+
+### Q107 — Correct answer: B
+
+**Why B:** `/playerId` has millions of distinct values (high cardinality) and matches the query filter, avoiding hot partitions. Autoscale provisioned throughput automatically scales RU/s down to 10% of max during idle overnight hours and scales up instantly for 100,000 events/sec peaks.
+**Why not the others:** A uses a date key (creates a hot partition for "today"). C has only 5 values (extreme hot partitions) and Serverless has lower burst/storage limits unsuitable for sustained 100k/sec peaks. D adds unnecessary latency/cost with Strong consistency.
+**Exam signal:** "high-cardinality query filter + huge spiky throughput" → high-cardinality partition key + Autoscale.
+
+### Q108 — Correct answer: B
+
+**Why B:** Azure Database for PostgreSQL Flexible Server is the managed PaaS PostgreSQL service supporting PostgreSQL 16, extensions like `pgvector`, automated backups, and zone-redundant HA.
+**Why not the others:** A requires managing OS/DB patching and replication. C is T-SQL (not PostgreSQL). D is a NoSQL key-value store.
+**Exam signal:** "PostgreSQL 16 + pgvector + zone-redundant HA + minimal ops" → PostgreSQL Flexible Server.
+
+### Q109 — Correct answer: B
+
+**Why B:** Microsoft Fabric unifies OneLake (single copy of Delta/Parquet data), Lakehouse/Warehouse, Spark, and Power BI DirectLake mode—eliminating separate ETL copies and data imports.
+**Why not the others:** A, C, and D do not provide a unified SaaS lakehouse + DirectLake analytics platform.
+**Exam signal:** "single copy in OneLake + Spark/Warehouse + Power BI DirectLake" → Microsoft Fabric.
+
+### Q110 — Correct answer: B
+
+**Why B:** Synapse serverless SQL pool queries Parquet/Delta files directly in ADLS Gen2 using T-SQL and bills purely per TB of data processed, with zero cluster cost when idle.
+**Why not the others:** A and D incur continuous provisioned compute charges. C is an OLTP database requiring data loading.
+**Exam signal:** "ad-hoc T-SQL over Parquet in ADLS Gen2 + pay per TB + zero idle cost" → Synapse serverless SQL pool.
+
+### Q111 — Correct answer: B
+
+**Why B:** Serial dependencies multiply: $0.9995 \times 0.9999 = 0.99940005 \approx 99.94\%$. (In contrast, two independent active-active regional stacks behind Front Door calculate parallel availability first, raising composite availability.)
+**Why not the others:** A and D confuse serial multiplication with min/max. C applies the parallel redundancy formula to a serial single-region stack.
+**Exam signal:** "composite SLA of two serial components" → multiply the SLAs.
+
+### Q112 — Correct answer: B
+
+**Why B:** Microsoft Azure Backup Server (MABS) supports application-aware Hyper-V/VMware/SQL backups with a local disk cache for fast short-term restores before tiering to a Recovery Services vault.
+**Why not the others:** A (MARS agent) only backs up files/folders and system state—not application-aware Hyper-V VMs or SQL. C and D are not application-aware VM/SQL backup solutions.
+**Exam signal:** "on-prem Hyper-V/SQL + app-aware + local disk cache" → MABS (or DPM).
+
+### Q113 — Correct answer: B
+
+**Why B:** Azure Backup for AKS uses the Backup extension and a Backup vault to back up both Kubernetes cluster state and persistent volume snapshots, enabling restore to the same or another AKS cluster.
+**Why not the others:** A replicates VMs, not Kubernetes cluster state/PVs cleanly. C only protects blobs. D is monitoring, not backup.
+**Exam signal:** "backup AKS cluster state + persistent volumes to Backup vault" → Azure Backup for AKS.
+
+### Q114 — Correct answer: B (No)
+
+**Why B (No):** Azure SQL auto-failover groups use **asynchronous** cross-region replication. While they provide unchanged connection strings via the read-write listener, they **cannot guarantee RPO = 0** during an unexpected regional outage.
+**Exam signal:** "Azure SQL PaaS + cross-region + RPO = 0" → No (cross-region SQL PaaS replication is async; RPO = 0 is in-region zone redundancy).
+
+### Q115 — Correct answer: B
+
+**Why B:** Azure Virtual Network Manager (AVNM) centrally automates hub-and-spoke/mesh topologies across subscriptions and provides **Security Admin Rules**, which are evaluated *before* NSGs and cannot be overridden by spoke NSG owners.
+**Why not the others:** A requires manual peering and allows spoke owners to override NSGs. C is DNS routing. D is remote VM access.
+**Exam signal:** "50 VNets across subscriptions + topology automation + rules that override NSGs" → AVNM + Security Admin Rules.
+
+### Q116 — Correct answer: B
+
+**Why B:** Azure Functions Flex Consumption supports native VNet integration, scales to zero when idle (serverless billing), and supports configuring always-ready instances per trigger group (e.g. HTTP) to eliminate cold starts.
+**Why not the others:** A (classic Consumption) lacks full VNet integration and always-ready instances. C has no VNet/Functions runtime. D is for parallel compute jobs.
+**Exam signal:** "Functions + VNet + scale-to-zero + always-ready HTTP instances" → Flex Consumption.
+
+### Q117 — Correct answer: B
+
+**Why B:** Azure Logic Apps Standard runs single-tenant, supports VNet integration for private backends, runs both stateful and stateless workflows, and includes 400+ connectors.
+**Why not the others:** A is multi-tenant without native VNet integration. C lacks the 400+ low-code connectors. D is ETL, not app workflow integration.
+**Exam signal:** "low-code + 400+ connectors + single-tenant + VNet" → Logic Apps Standard.
+
+### Q118 — Correct answer: C
+
+**Why C:** Azure Container Registry Premium is the only tier that supports geo-replication (for local low-latency pulls in East US and West Europe) and Private Link / private endpoints.
+**Why not the others:** A and B lack geo-replication and private endpoints. D is a public registry.
+**Exam signal:** "ACR + geo-replication + private endpoints" → ACR Premium.
+
+### Q119 — Correct answer: B
+
+**Why B:** Azure Virtual WAN with secured virtual hubs is built for large-scale global branch-to-branch and branch-to-VNet any-to-any transit across ExpressRoute and S2S VPN, with integrated Azure Firewall.
+**Why not the others:** A does not scale to 80 branches + any-to-any transit. C is non-transitive and has no branch connectivity. D is regional L7 HTTP load balancing.
+**Exam signal:** "many global branches + ER/VPN + any-to-any + secured hub" → Azure Virtual WAN.
+
+### Q120 — Correct answer: A (2 → 3 → 1 → 4)
+
+**Why A:** First create the Private Endpoint and disable public access (2), link the `privatelink.blob.core.windows.net` Private DNS zone to the hub VNet (3), deploy the Azure DNS Private Resolver inbound endpoint in the hub VNet (1), and finally configure on-premises conditional forwarding to that inbound endpoint IP (4).
+**Exam signal:** "on-prem → Private Endpoint DNS without custom VMs" → Private Endpoint + Private DNS link + DNS Private Resolver + on-prem conditional forwarder.
+
+### Q121 (Case Study 1) — Correct answer: B
+
+**Why B:** R1 forbids password hashes in the cloud → Pass-through Authentication (PTA) validates passwords on-prem without storing hashes in Entra ID. Customers self-registering with email/Google → Microsoft Entra External ID (external tenant).
+**Why not the others:** A and D store password hashes in the cloud (PHS). C uses Entra DS (for legacy apps, not employee auth) and AD FS for customers.
+
+### Q122 (Case Study 1) — Correct answer: B (No)
+
+**Why B (No):** Azure SQL Database General Purpose does **not** support SQL Server Agent jobs. To satisfy R2 (SQL Agent jobs + no OS patching), the correct target is **Azure SQL Managed Instance**.
+
+### Q123 (Case Study 1) — Correct answer: A
+
+**Why A:** R2 requires lowest cost for 10-year audit PDFs rarely read after 90 days + WORM immutability → Blob Storage with a lifecycle rule moving blobs to the Archive tier after 90 days and a time-based retention immutability policy.
+**Why not the others:** B is expensive and a ReadOnly resource lock does not provide blob-level WORM compliance. C keeps data in Hot tier (expensive) with no immutability. D is block storage for VMs.
+
+### Q124 (Case Study 1) — Correct answer: C
+
+**Why C:** R3 requires active-active global HTTP routing across East US and West Europe with automatic failover and L7 WAF → Azure Front Door Premium with WAF and health probes.
+**Why not the others:** A is regional L4. B is regional and single-region. D is for RDP/SSH access.
+
+### Q125 (Case Study 1) — Correct answers: A, B
+
+**Why A & B:** R4 (enforce allowed regions and `CostCenter` tag across all current and future subscriptions) → Azure Policy initiative at the root Management Group scope. R3 (volumetric L3/L4 DDoS mitigation on public IPs) → Azure DDoS Protection.
+**Why not the others:** C misses future subscriptions. D is cost recommendations, not enforcement. E is DNS routing, not DDoS mitigation.
